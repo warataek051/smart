@@ -1,10 +1,16 @@
 {
   "expo": {
-    "name": "your-project-name",
-    "slug": "your-project-slug",
+    "name": "Smart Air Quality",
+    "slug": "smart-air-quality",
     "version": "1.0.0",
     "web": {
-      "bundler": "metro"
-    }
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-web-browser"
+    ]
   }
 }
