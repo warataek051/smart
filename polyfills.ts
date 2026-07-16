@@ -13,8 +13,12 @@ if (typeof global.process === 'undefined') {
 
 (global.process as any).env = (global.process as any).env || {};
 (global.process as any).browser = true;
-(global.process as any).version = (global.process as any).version || 'v0.0';
-if (typeof global.process.nextTick !== 'function') {
+// ใช้ try-catch ครอบไว้ เพื่อป้องกันกรณีที่มันแก้ไขไม่ได้
+try {
+  (global.process as any).version = (global.process as any).version || 'v0.0';
+} catch (e) {
+  // ถ้าแก้ไขไม่ได้ ก็ปล่อยผ่านไป ไม่ต้องทำอะไรครับ
+}if (typeof global.process.nextTick !== 'function') {
   global.process.nextTick = process.nextTick.bind(process);
 }
 
